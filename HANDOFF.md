@@ -29,13 +29,13 @@ Open with something like: *"Gue mau tanya 6 hal singkat dulu biar tracker-nya pa
 
 Use your question tool with clickable options if you have one. Put the default first. If the user says "default semua", use the defaults for everything left, but still ask question 3, because only they know their categories. Skip anything they already answered.
 
-1. **Kerjaan lainnya kayak gimana?** Satu kerjaan atau beberapa klien/proyek, dan jamnya perlu dilaporkan atau ditagih ke orang lain nggak? They don't need to name the client. (No default. The answer shapes the suggestions in questions 3 and 6.)
+1. **Kerjaan anotasinya kayak gimana?** The user does data annotation work (image, video or similar). Ask: satu proyek atau beberapa, dan jamnya perlu dilaporkan ke orang lain nggak? They don't need to name the client. (No default. The answer shapes the suggestions in questions 3 and 6.)
 2. **Tampilannya mau gimana?** Show `preview.png` first.
    - Default: mirip tracker tim (hijau, simpel, ikut mode terang/gelap laptop).
    - Layout sama, warna dan gaya sendiri.
    - Desain sendiri dari nol.
    - If not the default, ask at most two follow-ups: warna atau suasana yang disuka, and apakah ada contoh app atau screenshot yang jadi acuan.
-3. **Kategorinya apa aja?** Suggest 4 to 8 based on answer 1: types of work for a single job, or one per client/project if there are several. Ask whether they want "Other" for free text (default: ya).
+3. **Kategorinya apa aja?** Keep it short, 3 to 5. Suggest Anotasi, Review / QC, Revisi, Baca guideline, or one per project if there are several. Don't suggest office categories such as client communication, meetings or admin. Ask whether they want "Other" for free text (default: ya).
 4. **Extension-nya mau dibuka kayak gimana?**
    - Default: popup kecil dari ikon di toolbar, sama kayak tracker tim.
    - Panel samping yang tetap kebuka sambil kerja.
@@ -43,7 +43,7 @@ Use your question tool with clickable options if you have one. Put the default f
 5. **Catatannya mau disimpan di mana?**
    - Default: Google Sheet pribadi. Aman kalau ganti laptop dan gampang diolah. Perlu setup beberapa klik.
    - Di browser aja. Langsung jadi, bisa diunduh sebagai CSV, tapi hilang kalau extension-nya dihapus. Nanti bisa pindah ke Sheet.
-6. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Offer, choose any (default: nggak ada): rekap mingguan per kategori, rekap jam buat laporan atau tagihan (suggest it if the hours are reported or billed), target jam per hari, mode Pomodoro, warna per kategori.
+6. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Offer, choose any (default: nggak ada): rekap mingguan per kategori, rekap jam buat laporan (suggest it if the hours are reported), jumlah item yang selesai per sesi plus rata-rata per jam, target jam per hari, mode Pomodoro, warna per kategori.
 
 ## Step 3: Summary and approval
 1. Summarise the choices in at most 8 short lines, including anything you will *not* build.

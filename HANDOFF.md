@@ -7,7 +7,7 @@ Talk in casual Indonesian ("gue/lo"), short messages, no technical terms. Ask on
 ## What's in this repo
 | Path | What |
 |---|---|
-| `preview.png` | What the starter looks like. Show it, or open it for the user, at interview question 2. |
+| `preview.png` | What the starter looks like. Show it, or open it for the user, at interview question 3. |
 | `extension/` | The extension. Works as is, without any account or server. |
 | `extension/config.js` | Name, task list, and the Google Sheet connection (empty = local mode). |
 | `apps-script/Code.gs` | Only for Google Sheet mode: the small script that writes to the user's own sheet. |
@@ -25,29 +25,38 @@ Talk in casual Indonesian ("gue/lo"), short messages, no technical terms. Ask on
 - Read all the files in `extension/` and `apps-script/` before the interview, so you know what is easy to change.
 
 ## Step 2: Mini-interview
-Open with something like: *"Gue mau tanya 6 hal singkat dulu biar tracker-nya pas buat lo. Kalau mau cepet, bilang 'default semua' kapan aja."*
+The user has one full-time annotation job for a company abroad, and often works late because its hours differ from Indonesian hours. **The main point of this tracker is regular hours versus overtime.** Everything else is secondary.
 
-Use your question tool with clickable options if you have one. Put the default first. If the user says "default semua", use the defaults for everything left, but still ask question 3, because only they know their categories. Skip anything they already answered.
+Open with something like: *"Gue mau tanya 7 hal singkat dulu biar tracker-nya pas buat lo. Kalau mau cepet, bilang 'default semua' kapan aja."*
 
-1. **Jam kerjanya kayak gimana?** The user has one full-time job doing data annotation (image, video or similar). Ask: jamnya tetap atau fleksibel, targetnya berapa jam sehari, dan catatannya buat diri sendiri atau perlu dilaporkan? They don't need to name the company. Don't ask about projects or clients. (No default. The answer shapes question 6.)
-2. **Tampilannya mau gimana?** Show `preview.png` first.
+Use your question tool with clickable options if you have one. Put the default first. If the user says "default semua", use the defaults for everything left, but still ask questions 1 and 2: only they know the answers. Skip anything they already answered. They don't need to name the company.
+
+1. **Versi yang udah lo bikin, apa yang kurang?** They already made an overtime timer and weren't happy with it. Ask for the files or a screenshot, what bothers them most, and what must stay. Take ideas from it, but build on this starter unless they prefer to keep theirs.
+2. **Jam kerja sama lemburnya dihitung gimana?** Ask these one at a time:
+   - Jam kerja resminya jam berapa sampai jam berapa, hari apa aja, dan itu jam Indonesia atau jam negara kantornya? Ask for the city, not "GMT+something".
+   - Lembur itu yang mana: di luar jam resmi, lewat sekian jam sehari, lewat sekian jam seminggu, atau lo tandain sendiri?
+   - Weekend dan hari libur dihitung lembur semua? Libur negara mana? Istirahat dipotong nggak?
+   - If they are not sure about a rule, suggest they check their contract or ask their manager. Don't invent one, and don't use labour law as the default.
+3. **Tampilannya mau gimana?** Show `preview.png` first.
    - Default: mirip tracker tim (hijau, simpel, ikut mode terang/gelap laptop).
-   - Layout sama, warna dan gaya sendiri.
-   - Desain sendiri dari nol.
-   - If not the default, ask at most two follow-ups: warna atau suasana yang disuka, and apakah ada contoh app atau screenshot yang jadi acuan.
-3. **Kategorinya apa aja?** Keep it short, 3 to 5. Suggest Anotasi, Review / QC, Revisi, Baca guideline. Don't suggest categories per project or client, or office categories such as client communication, meetings or admin. Ask whether they want "Other" for free text (default: ya).
-4. **Extension-nya mau dibuka kayak gimana?**
+   - Layout sama, warna dari versi yang udah dia bikin, atau warna lain.
+   - Desain sendiri dari nol. Ask at most two follow-ups: suasana yang disuka, and contoh app atau screenshot.
+4. **Tiap sesi mau nyatet apa?**
+   - Default: satu tombol "Mulai kerja" plus catatan bebas.
+   - Pakai kategori, 3 sampai 5: Anotasi, Review / QC, Revisi, Baca guideline, Other. Don't suggest office categories such as client communication, meetings or admin.
+5. **Extension-nya mau dibuka kayak gimana?**
    - Default: popup kecil dari ikon di toolbar, sama kayak tracker tim.
    - Panel samping yang tetap kebuka sambil kerja.
    - Also ask for the name (default: "My Time Tracker"). The icon comes with the starter; offer another color or symbol.
-5. **Catatannya mau disimpan di mana?**
+6. **Catatannya disimpan di mana, dan rekapnya buat siapa?**
    - Default: Google Sheet pribadi. Aman kalau ganti laptop dan gampang diolah. Perlu setup beberapa klik.
    - Di browser aja. Langsung jadi, bisa diunduh sebagai CSV, tapi hilang kalau extension-nya dihapus. Nanti bisa pindah ke Sheet.
-6. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Offer, choose any (default: nggak ada): rekap mingguan per kategori, rekap jam buat laporan (suggest it if the hours are reported), jumlah item yang selesai per sesi plus rata-rata per jam, target jam per hari dengan sisa atau lemburnya (suggest it if they have fixed hours), mode Pomodoro, warna per kategori.
+   - If the recap goes to the company, ask which columns and which period it needs, or for an example. If they use a work laptop, ask whether they may install extensions and keep work hours in a personal sheet; if unsure, choose the browser.
+7. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Always build: jam reguler dan lembur hari ini, rekap per bulan. Offer, choose any (default: nggak ada): pengingat pas masuk jam lembur, jam kantor dan jam Indonesia berdampingan, jumlah item yang selesai per sesi, perkiraan uang lembur.
 
 ## Step 3: Summary and approval
-1. Summarise the choices in at most 8 short lines, including anything you will *not* build.
-2. If the look is not the default, or they chose the side panel or extra features: make a static HTML mockup with the timer running, paused, and empty, in light and dark. Open it in their browser and revise until they like it.
+1. Summarise the choices in at most 8 short lines, including anything you will *not* build. Add a small worked example of their overtime rule with real clock times, such as *"Selasa 19:00 sampai 05:00 = 8 jam reguler + 2 jam lembur"*, and ask if the numbers are right. This is the most important check in the whole process.
+2. Always make a static HTML mockup with the timer running, paused, in overtime, and empty, plus the monthly recap, in light and dark. Open it in their browser and revise until they like it.
 3. Ask: *"Udah pas? Gue lanjut bikin?"* Wait for a yes.
 
 ## Step 4: Build
@@ -64,7 +73,16 @@ If it already exists, stop and ask. Otherwise copy `extension/`, `apps-script/` 
 | Colors | The variables in the first two lines of `popup.css` (light, then dark), and the badge colors in `paintBadge` in `background.js`. Keep text contrast at 4.5:1 or better in both modes |
 | Icon | `icons/` at 16, 32, 48 and 128 px. Make it look different from the team icon, since both sit in the same toolbar |
 | Side panel | `manifest.json`: add the `sidePanel` permission and `"side_panel": {"default_path": "popup.html"}`, remove `default_popup`. `background.js`: call `chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })`, and replace `openPopup()`, which has nothing to open any more. `popup.css`: replace the fixed body width with a fluid one |
-| Extra features | Compute from entries in `log`. In Sheet mode `log` only holds yesterday and today, so put weekly recaps in a new tab of the sheet with formulas |
+| One button instead of categories | A single item in `tasks`, shown as one large "Mulai kerja" button |
+
+### Regular hours and overtime
+The starter only counts total time, so this part is yours to build. Keep it simple:
+- **Store raw sessions, calculate the rest.** Entries keep only start and end. Work out regular and overtime when showing them, so a changed rule or corrected entry never leaves old numbers behind. Only if the user marks overtime by hand does the mark get stored.
+- Put the rule in `config.js` (time zone, days, start, end or hour limit, holidays, breaks) and the calculation in one pure function in its own file, used by both the popup and the recap.
+- **Time zones:** use a name such as `America/New_York` with `Intl.DateTimeFormat`, never a fixed offset. Many countries change their clocks twice a year and Indonesia doesn't, so the official hours shift by an hour in Indonesian time.
+- **Which day:** a shift can pass midnight in Indonesia. Split a session wherever it crosses the start or end of official hours, and count it on the work day in the zone of the schedule, not on the laptop's date. "Hari ini" must follow the same rule.
+- Pausing creates a new entry, so add up all entries of a work day before applying a daily or weekly limit.
+- **Recap:** per month, with per day: start, end, regular, overtime, note, and totals. In local mode calculate it from `log`. In Sheet mode `log` only holds yesterday and today, so get the month from the sheet: add a read action to `Code.gs`, or a recap tab. The popup and the sheet must give the same numbers.
 
 Things that must stay true:
 - All timer changes go through `mutate()` in `background.js`. The popup only sends messages.
@@ -89,6 +107,7 @@ If `Code.gs` changes later: **Deploy** > **Manage deployments** > edit > **New v
 
 ## Step 6: Test before installing
 - Run a syntax check on every `.js` file and check that `manifest.json` parses.
+- Test the overtime function with fixed dates, and check these by hand: a session fully inside official hours, one that runs past the end, one that starts early, one past midnight in Indonesia, a paused day with several entries, a weekend, a holiday, the last night of a month, and the same shift before and after the clocks change in the office's country. Include the worked example the user approved.
 - If you can drive a Chromium browser, load the extension in a temporary profile **with `url` empty** (so no test rows reach the sheet) and check: start, switch, pause, resume, stop, manual entry, close and reopen while running, light and dark, the CSV download, no console errors. Look at screenshots yourself.
 - If you can't, say so, and go through the same list with the user after Step 7.
 

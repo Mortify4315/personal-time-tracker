@@ -50,8 +50,10 @@ Use your question tool with clickable options if you have one. Put the default f
    - Panel samping yang tetap kebuka sambil kerja.
    - Also ask for the name (default: "My Time Tracker"). The icon comes with the starter; offer another color or symbol.
 6. **Catatannya disimpan di mana, dan rekapnya buat siapa?**
-   - Default: Google Sheet pribadi. Aman kalau ganti laptop dan gampang diolah. Perlu setup beberapa klik.
-   - Di browser aja. Langsung jadi, bisa diunduh sebagai CSV, tapi hilang kalau extension-nya dihapus. Nanti bisa pindah ke Sheet.
+   - Default: spreadsheet + Google Script. Tiap sesi otomatis masuk ke Google Sheet di Drive sendiri, dan rekapnya gampang dibagi ke HR. Aman kalau ganti laptop. Perlu setup beberapa klik sekali di awal.
+   - Di browser aja, tanpa spreadsheet. Langsung jadi dan rekapnya diunduh tiap bulan, tapi hilang kalau extension-nya dihapus. Nanti bisa pindah ke spreadsheet.
+   - Cara lain. Ask what they have in mind, for example a template from HR or an app they already use. Say honestly what it needs and whether it is harder than the spreadsheet before they choose.
+   - If they choose the spreadsheet: bikin sheet baru, or is there an existing sheet or HR template whose layout the recap should follow? Read an existing file only; never change it.
    - The monthly overtime recap goes to HR, one report per person. Ask which columns and which period HR needs, or for an example, and whether HR wants a link, Excel or PDF.
    - Coworkers may use the same extension. Ask who, and whether their hours and overtime rules are the same. Each person keeps their own sheet in their own Drive; see "Sharing with coworkers". If they use a work laptop, ask whether they may install extensions and keep work hours in a personal sheet; if unsure, choose the browser.
 7. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Always build: jam reguler dan lembur hari ini, pita jam kantor vs jam Indonesia, rekap per bulan. Offer, choose any (default: nggak ada): pengingat pas masuk jam lembur, jumlah item yang selesai per sesi, perkiraan uang lembur.
@@ -101,7 +103,17 @@ Things that must stay true:
 - No external libraries, analytics or new network hosts. The font is bundled in `extension/fonts/` (open license, keep `LICENSE.txt` next to it); never load one from the web.
 - Keep the shortcuts in the manifest (Alt+Shift+L opens, Alt+Shift+K pauses). The team extension already uses Alt+Shift+T and Alt+Shift+P.
 
-## Step 5: Google Sheet (skip for local mode)
+## Step 5: Spreadsheet and Google Script (skip for local mode)
+The spreadsheet the user ends up with:
+
+| Tab | Contents | Made by |
+|---|---|---|
+| `Log` | One row per session, written by the extension | `siapkan`, already in `Code.gs` |
+| `Task Types` | The categories | `siapkan`, already in `Code.gs` |
+| `Rekap` | One month: a row per day with start, end, regular, overtime, note, plus totals | You add this, in the layout HR needs |
+
+Finish and test `Code.gs`, including `Rekap`, before the user pastes it, so they go through these clicks only once.
+
 1. Generate a 32-character lowercase hex code. Put it in `KODE` in the copy of `Code.gs` and in `key` in `config.js`. Don't print it in chat.
 2. In `Code.gs`, set `NAMA_SHEET` and make `TASKS` match `tasks` in `config.js`. Change `ZONA` if they don't live in Jakarta time.
 3. Copy the whole file to the clipboard, then guide the user one step per message:

@@ -23,7 +23,7 @@ Mulai dari mini-interview, satu pertanyaan per pesan. Jangan bikin apa-apa sebel
 Pakai bahasa sehari-hari. Kalau ada yang harus gue klik sendiri, pandu satu langkah per pesan.
 ```
 
-Agent akan tanya soal jam kerja, aturan lembur, tampilan dan tempat simpan data, lalu menyesuaikan, mengetes, dan memandu pemasangannya.
+Agent akan tanya soal jam kerja, aturan lembur, tampilan dan tempat simpan data (spreadsheet + Google Script, browser saja, atau cara lain), lalu menyesuaikan, mengetes, dan memandu pemasangannya.
 
 ## Pasang sendiri
 

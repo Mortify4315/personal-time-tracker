@@ -1,8 +1,14 @@
 # Personal Time Tracker
 
-Extension timer kerja untuk Chrome, Edge dan Brave. Catatan disimpan di browser atau di Google Sheet sendiri.
+Extension timer untuk jam kerja reguler dan lembur, termasuk kalau jam kantornya beda negara. Jalan di Chrome, Edge dan Brave. Catatan disimpan di browser atau di Google Sheet sendiri.
 
-<img src="preview.png" alt="Tampilan timer" width="348">
+![Desain: timer reguler, lembur, dijeda, dan rekap bulanan](mockup.png)
+
+Gambar di atas adalah desain tujuannya. Extension di repo ini sudah punya timer, jeda, catatan dan total harian. Hitungan lembur, pita jam dan rekap bulanan dibuat oleh agent sesuai aturan kerja masing-masing.
+
+<details><summary>Tampilan extension saat ini</summary>
+<img src="preview.png" alt="Timer yang sedang jalan" width="348">
+</details>
 
 ## Pasang lewat agent AI
 
@@ -17,7 +23,7 @@ Mulai dari mini-interview, satu pertanyaan per pesan. Jangan bikin apa-apa sebel
 Pakai bahasa sehari-hari. Kalau ada yang harus gue klik sendiri, pandu satu langkah per pesan.
 ```
 
-Agent akan tanya soal tampilan, kategori dan tempat simpan data, lalu menyesuaikan, mengetes, dan memandu pemasangannya.
+Agent akan tanya soal jam kerja, aturan lembur, tampilan dan tempat simpan data, lalu menyesuaikan, mengetes, dan memandu pemasangannya.
 
 ## Pasang sendiri
 

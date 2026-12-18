@@ -110,7 +110,7 @@ The spreadsheet the user ends up with:
 |---|---|---|
 | `Log` | One row per session, written by the extension | `siapkan`, already in `Code.gs` |
 | `Task Types` | The categories | `siapkan`, already in `Code.gs` |
-| `Rekap` | One month: a row per day with start, end, regular, overtime, note, plus totals | You add this, in the layout HR needs |
+| `Rekap` | One month, chosen in a cell at the top: a row per day with start, end, regular, overtime, note, plus totals | You add this, in the layout HR needs |
 
 Finish and test `Code.gs`, including `Rekap`, before the user pastes it, so they go through these clicks only once.
 
@@ -127,7 +127,7 @@ Finish and test `Code.gs`, including `Rekap`, before the user pastes it, so they
 If `Code.gs` changes later: **Deploy** > **Manage deployments** > edit > **New version**, so the URL stays the same. After setup, categories are edited in the sheet's **Task Types** tab. Don't reorder the columns in the **Log** tab.
 
 ### Report for HR
-Make a recap tab per month in the user's sheet: name, month, the daily rows and the totals. Share only that: download it as PDF or Excel, or share the sheet with HR's email as **Viewer**. Never use "Anyone with the link". Keep the script as its own project, as in the steps above, not attached to the sheet: anyone who can view a sheet can copy it, and an attached script would be copied along with the access code.
+Use the `Rekap` tab: name, month, the daily rows and the totals. Default: download only that tab as PDF or Excel and send the file. If HR wants a link, share the sheet with HR's email as **Viewer**, and tell the user first that HR can then also see every session and note in `Log`. Never use "Anyone with the link". Keep the script as its own project, as in the steps above, not attached to the sheet: anyone who can view a sheet can copy it, and an attached script would be copied along with the access code.
 
 ### Sharing with coworkers
 Everyone has their own sheet, script, URL and code, all in their own Google account. Nobody can see anyone else's hours, and nothing is written to another person's Drive. Only do this after the user's own version works.

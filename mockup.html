@@ -1,35 +1,46 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockup time tracker</title>
 <style>
-.light{--bg:#f2f2f2;--card:#fff;--ink:#0d0d0d;--mute:#5e5a63;--line:#d9d7de;--pri:#6b59d3;--on:#fff;--reg:#8170e7;--ot:#f0cf6f;--link:#5b49c4}
-.dark{--bg:#0d0d0d;--card:#1a181d;--ink:#f2f2f2;--mute:#b1adb8;--line:#36313c;--pri:#a99cf5;--on:#0d0d0d;--reg:#8170e7;--ot:#f0cf6f;--link:#b9aef8}
-*{box-sizing:border-box;margin:0}body{background:#c9c8cd;padding:32px;font:14px/1.4 Inter,system-ui,sans-serif}
-.set{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.set+.set{margin-top:24px}
-.pop{width:348px;min-height:548px;background:var(--bg);color:var(--ink);padding:14px;display:flex;flex-direction:column;gap:14px;border-radius:4px}
-.mono{font:12px/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.02em}
-header,.sp{display:flex;align-items:center;justify-content:space-between;gap:8px}header b{flex:1}header img{border-radius:3px}.mute{color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:10px}
-.tag{justify-self:start;padding:2px 7px;border-radius:3px;background:var(--reg);color:#0d0d0d}.tag.ot{background:var(--ot)}.tag.off{background:var(--line);color:var(--ink)}
-.clock{font-size:50px;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.off .clock{color:var(--mute)}
-.in{border:1px solid var(--line);border-radius:4px;padding:8px 10px}
-.row{display:flex;gap:3px}.b{flex:1;text-align:center;padding:10px;border-radius:3px;border:1px solid var(--line);background:var(--card)}.b.p{background:var(--pri);border-color:var(--pri);color:var(--on)}
-.bar{height:14px;display:flex;gap:2px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{background:var(--reg)}.bar i+i{background:var(--ot)}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:3px}.sum div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px}.sum strong{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em}
-.sum .mono::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px;background:var(--reg)}.sum div+div .mono::before{background:var(--ot)}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:6px 0;border-top:1px solid var(--line);text-align:right;font-weight:400}tr:first-child>*{border:0}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
-td.o{font-weight:600}td.o span{background:var(--ot);color:#0d0d0d;border-radius:2px;padding:1px 5px}.l{color:var(--link);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+@font-face{font-family:Hanken;src:url(extension/fonts/hanken-grotesk.woff2);font-weight:100 900}
+/* Warna bidang timer = status. Ungu reguler, kuning lembur, abu dijeda. Sama di mode terang dan gelap. */
+.light{--bg:#f2f2f2;--ink:#0d0d0d;--mute:#5e5a63;--line:#d4d2d9;--track:#e2e0e7;--shift:#cbc4f3}
+.dark{--bg:#17151a;--ink:#f2f2f2;--mute:#b1adb8;--line:#3a3540;--track:#28242d;--shift:#443c78}
+*{box-sizing:border-box;margin:0}
+body{background:#bdbbc3;padding:32px;font:14px/1.35 Hanken,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.set{display:flex;flex-wrap:wrap;gap:24px}.set+.set{margin-top:24px}
+.pop{width:348px;min-height:566px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.field{background:#8170e7;color:#0d0d0d;padding:12px 16px 16px}.ot .field{background:#f0cf6f}.off .field{background:#c9c8cd}
+.top{display:flex;justify-content:space-between;font-weight:600}.top span+span{font-weight:400}
+.state{margin-top:22px;font-size:16px;font-weight:600}.state span{font-weight:400}
+.clock{font-size:76px;line-height:.98;font-weight:500;letter-spacing:-.03em;margin-left:-4px}
+.note{margin-top:12px;padding:8px 10px;background:#ffffff52;border-radius:3px}
+.acts{display:flex;gap:3px;margin-top:8px}.acts span{flex:1;padding:10px;text-align:center;font-weight:600;border:1.5px solid #0d0d0d;border-radius:3px}.acts .p{background:#0d0d0d;color:#fff}
+.body{padding:16px;display:flex;flex-direction:column;gap:16px;flex:1}
+.zone{display:grid;grid-template-columns:64px 1fr;font-size:12.5px;row-gap:4px;align-items:center}
+.ax{position:relative;height:17px}.ax span{position:absolute;transform:translateX(-50%)}.far{color:var(--mute)}
+.strip{position:relative;height:34px;background:var(--track)}.strip i{position:absolute;top:0;bottom:0}.s{background:var(--shift)}.r{background:#8170e7}.o{background:#f0cf6f}.light .o{box-shadow:inset 0 0 0 1px #b8942a}
+.now{width:2px;background:var(--ink);top:-4px!important;bottom:-4px!important}
+.sum{display:flex;justify-content:space-between;font-size:16px}.sum b{font-weight:650;margin-left:4px}
+.list{list-style:none;padding:0}.list li{display:grid;grid-template-columns:96px 1fr auto;padding:6px 0}.list li span:first-child{color:var(--mute)}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between}.foot u{text-underline-offset:3px;font-weight:600}
+.rh{padding:12px 16px 0}.big{margin:20px 16px 0;display:flex;align-items:baseline;gap:10px}.big b{font-size:52px;line-height:1;font-weight:500;letter-spacing:-.045em}.big+p{margin:4px 16px 0;color:var(--mute)}
+.days{padding:20px 16px;display:grid;grid-template-columns:44px 1fr 84px 50px;column-gap:8px;row-gap:9px;align-items:center;font-size:13px}.days .strip{height:16px}.days>:nth-child(4n){text-align:right}.days .h{color:var(--mute);font-size:12px}.days b{font-weight:650}
+.rec .acts{margin:auto 16px 16px}.dark .rec .acts span,.dark.rec .acts span{border-color:#f2f2f2}.dark.rec .acts .p{background:#f2f2f2;color:#0d0d0d}
 </style></head><body><script>
-// Angka contoh. Aturan contoh: jam resmi 20:00 sampai 04:00 waktu Indonesia.
-const d=m=>m?`${Math.floor(m/60)} j ${String(m%60).padStart(2,'0')}`:'0 j';
-const head=(t,r='Setelan')=>`<header><img src="extension/icons/48.png" width="24" height="24" alt=""><b>${t}</b><span class="mono mute">${r}</span></header>`;
-const today=(r,o)=>`<div class="sum"><div><span class="mono mute">Reguler</span><strong>${d(r)}</strong></div><div><span class="mono mute">Lembur</span><strong>${d(o)}</strong></div></div><div class="bar"><i style="width:${r/6}%"></i><i style="width:${o/6}%"></i></div>`;
-const timer=(tag,cls,clock,meta,note,btn,r,o,rows)=>`<div class="pop TH">${head('Time Tracker')}<div class="card ${cls}"><div class="sp"><span class="mono tag ${cls}">${tag}</span><span class="mono mute">${meta}</span></div><div class="clock">${clock}</div><div class="in">${note}</div><div class="row">${btn}</div></div><div class="sp"><span class="mono mute">Hari ini</span><b>${d(r+o)}</b></div>${today(r,o)}<table>${rows.map(x=>`<tr><td class="mute">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table><span class="l">Rekap Desember</span></div>`;
-const go='<span class="b p mono">Jeda</span><span class="b mono">Stop</span>';
-const days=[['Sel 1','20:00–05:30',480,90],['Rab 2','20:00–04:00',480,0],['Kam 3','20:00–06:15',480,135],['Jum 4','20:00–04:45',480,45],['Sen 7','20:00–05:00',480,60],['Sel 8','20:00–04:00',480,0],['Rab 9','20:00–06:30',480,150]];
-const R=days.reduce((a,x)=>a+x[2],0),O=days.reduce((a,x)=>a+x[3],0);
-const recap=`<div class="pop TH">${head('Desember 2026','Tutup')}<div class="sum"><div><span class="mono mute">Reguler</span><strong>${d(R)}</strong></div><div><span class="mono mute">Lembur</span><strong>${d(O)}</strong></div></div><div class="card"><table><tr class="mono mute"><th>Tgl</th><th>Jam</th><th>Reguler</th><th>Lembur</th></tr>${days.map(x=>`<tr><td>${x[0]}</td><td class="mute">${x[1]}</td><td>${d(x[2])}</td><td class="${x[3]?'o':'mute'}"><span>${d(x[3])}</span></td></tr>`).join('')}</table></div><div class="row" style="margin-top:auto"><span class="b p mono">Unduh Excel</span><span class="b mono">Unduh PDF</span></div></div>`;
-const all=timer('Reguler','','2:47:12','Mulai 20:00','Batch 3',go,167,0,[['20:00–…','Batch 3','2 j 47']])
-+timer('Lembur','ot','1:36:12','Sejak 04:00','Batch 4',go,480,96,[['00:30–…','Batch 4','5 j 06'],['20:00–00:30','Batch 3','4 j 30']])
-+timer('Dijeda','off','4:30:00','Sejak 00:30','Batch 3','<span class="b p mono">Lanjut</span><span class="b mono">Selesai</span>',270,0,[['20:00–00:30','Batch 3','4 j 30']])+recap;
+// Contoh: jam resmi 20:00 sampai 04:00 di Jakarta = 08:00 sampai 16:00 di New York (Desember).
+// Posisi pita dalam menit sejak 19:00. Jam resmi ada di menit 60 sampai 540.
+const A=60,B=540,W=720,x=m=>m/W*100+'%',min=s=>{const[h,m]=s.split(':').map(Number);return((h+5)%24)*60+m};
+const d=m=>`${Math.floor(m/60)} j ${String(m%60).padStart(2,'0')}`;
+const reg=(a,b)=>Math.max(0,Math.min(b,B)-Math.max(a,A)),tot=ss=>{let r=0,o=0;for(const[a,b]of ss){const q=reg(min(a),min(b));r+=q;o+=min(b)-min(a)-q}return[r,o]};
+const blk=(c,a,b)=>b>a?`<i class="${c}" style="left:${x(a)};width:${x(b-a)}"></i>`:'';
+const strip=(ss,now)=>`<div class="strip">${blk('s',A,B)}${ss.map(([p,q])=>{const a=min(p),b=min(q);return blk('o',a,Math.min(b,A))+blk('r',Math.max(a,A),Math.min(b,B))+blk('o',Math.max(a,B),b)}).join('')}${now?`<i class="now" style="left:${x(min(now))}"></i>`:''}</div>`;
+const ax=(t,c='')=>`<div class="ax ${c}">${t.map((l,i)=>`<span style="left:${x([60,300,540][i])}">${l}</span>`).join('')}</div>`;
+const days=[['Sel 1','20:00','05:30'],['Rab 2','20:00','04:00'],['Kam 3','20:00','06:15'],['Jum 4','20:00','04:45'],['Sen 7','20:00','05:00'],['Sel 8','20:00','04:00'],['Rab 9','21:00','06:30']];
+const M=days.map(q=>tot([[q[1],q[2]]])).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]]);
+const timer=(cls,st,since,clock,note,btn,now,ss)=>{const[r,o]=tot(ss);return`<div class="pop TH ${cls}"><div class="field"><div class="top"><span>Time Tracker</span><span>Setelan</span></div><div class="state">${st} <span>${since}</span></div><div class="clock">${clock}</div><div class="note">${note}</div><div class="acts"><span class="p">${btn[0]}</span><span>${btn[1]}</span></div></div><div class="body"><div class="zone"><span>Jakarta</span>${ax(['20:00','00:00','04:00'])}<span></span>${strip(ss,now)}<span class="far">New York</span>${ax(['08:00','12:00','16:00'],'far')}</div><div class="sum"><span>Reguler<b>${d(r)}</b></span><span>Lembur<b>${d(o)}</b></span></div><ul class="list">${[...ss].reverse().map((s,i)=>`<li><span>${s[0]}–${!i&&cls!='off'?'…':s[1]}</span><span>${s[2]}</span><span>${d(min(s[1])-min(s[0]))}</span></li>`).join('')}</ul><div class="foot"><u>Rekap Desember</u><span>${d(M[1]+o)} lembur</span></div></div></div>`};
+const recap=`<div class="pop TH rec"><div class="top rh"><span>Desember 2026</span><span>Tutup</span></div><div class="big"><b>${d(M[1])}</b><span>lembur</span></div><p>${d(M[0])} reguler, ${days.length} hari kerja</p><div class="days"><span></span><span></span><span class="h">Jakarta</span><span class="h">Lembur</span>${days.map(q=>{const t=tot([[q[1],q[2]]]);return`<span>${q[0]}</span>${strip([[q[1],q[2]]])}<span>${q[1]}–${q[2]}</span>${t[1]?`<b>${d(t[1])}</b>`:'<span>–</span>'}`}).join('')}</div><div class="acts"><span class="p">Unduh Excel</span><span>Unduh PDF</span></div></div>`;
+const go=['Jeda','Stop'],all=timer('','Reguler','mulai 20:00','2:47:12','Batch 3',go,'22:47',[['20:00','22:47','Batch 3']])
++timer('ot','Lembur','sejak 04:00','1:36:12','Batch 4',go,'05:36',[['20:00','00:30','Batch 3'],['00:30','05:36','Batch 4']])
++timer('off','Dijeda','sejak 00:30','4:30:00','Batch 3',['Lanjut','Selesai'],'00:52',[['20:00','00:30','Batch 3']])+recap;
 for(const t of['light','dark'])document.body.insertAdjacentHTML('beforeend',`<div class="set">${all.replaceAll('TH',t)}</div>`);
 </script></body></html>

@@ -8,7 +8,7 @@ Talk in casual Indonesian ("gue/lo"), short messages, no technical terms. Ask on
 | Path | What |
 |---|---|
 | `preview.png` | What the starter looks like. It has no overtime yet. |
-| `mockup.html` | The target design: regular, overtime, paused, and monthly recap, in light and dark. The numbers and the 20:00 to 04:00 schedule are examples. |
+| `mockup.html` | The target design: regular, overtime, paused, and monthly recap, in light and dark. The numbers, the 20:00 to 04:00 schedule and New York are examples. |
 | `extension/` | The extension. Works as is, without any account or server. |
 | `extension/config.js` | Name, task list, and the Google Sheet connection (empty = local mode). |
 | `apps-script/Code.gs` | Only for Google Sheet mode: the small script that writes to the user's own sheet. |
@@ -39,7 +39,7 @@ Use your question tool with clickable options if you have one. Put the default f
    - Weekend dan hari libur dihitung lembur semua? Libur negara mana? Istirahat dipotong nggak?
    - If they are not sure about a rule, suggest they check their contract or ask their manager. Don't invent one, and don't use labour law as the default.
 3. **Tampilannya mau gimana?** Open `mockup.html` in their browser first.
-   - Default: seperti `mockup.html` (ungu, kuning khusus lembur, sudut tajam, ikut mode terang/gelap laptop).
+   - Default: seperti `mockup.html` (bidang timer ungu pas jam reguler, kuning pas lembur, abu pas dijeda; ada pita jam kantor dan jam Indonesia).
    - Layout sama, warna dari versi yang udah dia bikin, atau warna lain.
    - Desain sendiri dari nol. Ask at most two follow-ups: suasana yang disuka, and contoh app atau screenshot.
 4. **Tiap sesi mau nyatet apa?**
@@ -54,7 +54,7 @@ Use your question tool with clickable options if you have one. Put the default f
    - Di browser aja. Langsung jadi, bisa diunduh sebagai CSV, tapi hilang kalau extension-nya dihapus. Nanti bisa pindah ke Sheet.
    - The monthly overtime recap goes to HR, one report per person. Ask which columns and which period HR needs, or for an example, and whether HR wants a link, Excel or PDF.
    - Coworkers may use the same extension. Ask who, and whether their hours and overtime rules are the same. Each person keeps their own sheet in their own Drive; see "Sharing with coworkers". If they use a work laptop, ask whether they may install extensions and keep work hours in a personal sheet; if unsure, choose the browser.
-7. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Always build: jam reguler dan lembur hari ini, rekap per bulan. Offer, choose any (default: nggak ada): pengingat pas masuk jam lembur, jam kantor dan jam Indonesia berdampingan, jumlah item yang selesai per sesi, perkiraan uang lembur.
+7. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Always build: jam reguler dan lembur hari ini, pita jam kantor vs jam Indonesia, rekap per bulan. Offer, choose any (default: nggak ada): pengingat pas masuk jam lembur, jumlah item yang selesai per sesi, perkiraan uang lembur.
 
 ## Step 3: Summary and approval
 1. Summarise the choices in at most 8 short lines, including anything you will *not* build. Add a small worked example of their overtime rule with real clock times, such as *"Selasa 19:00 sampai 05:00 = 8 jam reguler + 2 jam lembur"*, and ask if the numbers are right. This is the most important check in the whole process.
@@ -77,6 +77,13 @@ If it already exists, stop and ask. Otherwise copy `extension/`, `apps-script/` 
 | Side panel | `manifest.json`: add the `sidePanel` permission and `"side_panel": {"default_path": "popup.html"}`, remove `default_popup`. `background.js`: call `chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })`, and replace `openPopup()`, which has nothing to open any more. `popup.css`: replace the fixed body width with a fluid one |
 | One button instead of categories | A single item in `tasks`, shown as one large "Mulai kerja" button |
 
+### Design
+Follow `mockup.html`. What makes it work:
+- The color of the timer area is the status, so it can be read at a glance. The status word is always there too.
+- The shift strip shows official hours, worked hours and overtime in both time zones. Its scale must follow the real schedule and cover the earliest start and latest end. Draw a pause as a gap.
+- The recap uses the same strip for each day, on one shared scale.
+- Everything else stays quiet: no extra cards, no all-caps labels, and each number appears once.
+
 ### Regular hours and overtime
 The starter only counts total time, so this part is yours to build. Keep it simple:
 - **Store raw sessions, calculate the rest.** Entries keep only start and end. Work out regular and overtime when showing them, so a changed rule or corrected entry never leaves old numbers behind. Only if the user marks overtime by hand does the mark get stored.
@@ -91,7 +98,7 @@ Things that must stay true:
 - The timer keeps running when the popup is closed, and survives a browser restart.
 - In local mode `log` is the only copy of the data. Never trim it.
 - The UI explains itself: no subtitles, hint text or instructions.
-- No external libraries, fonts, analytics or new network hosts.
+- No external libraries, analytics or new network hosts. The font is bundled in `extension/fonts/` (open license, keep `LICENSE.txt` next to it); never load one from the web.
 - Keep the shortcuts in the manifest (Alt+Shift+L opens, Alt+Shift+K pauses). The team extension already uses Alt+Shift+T and Alt+Shift+P.
 
 ## Step 5: Google Sheet (skip for local mode)

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Time Tracker</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header>
+  <img src="icons/48.png" alt="" width="24" height="24">
+  <strong id="person">Time Tracker</strong>
+  <button id="sync" class="sync" title="Sinkron sekarang"></button>
+  <button id="gear" class="quiet" aria-expanded="false">Setelan</button>
+</header>
+<p id="error" class="error" role="alert" hidden></p>
+
+<section id="setup" hidden>
+  <label id="idleWrap">Tanya kalau nggak aktif selama<select id="idleMin"><option value="10">10 menit</option><option value="15">15 menit</option><option value="30">30 menit</option><option value="60">60 menit</option></select></label>
+  <button id="csv">Unduh semua catatan (CSV)</button>
+</section>
+
+<main id="main" hidden>
+  <section id="gap" class="gap" hidden>
+    <p><b id="gapTitle"></b><br>Waktu ini mau dihitung?</p>
+    <div class="row">
+      <button data-gap="cut" class="primary">Potong &amp; lanjut</button>
+      <button data-gap="keep">Hitung semua</button>
+      <button data-gap="stop" id="gapStop"></button>
+    </div>
+  </section>
+
+  <section id="timer" class="timer" hidden>
+    <p id="task" class="task"></p>
+    <p id="clock" class="clock">0:00:00</p>
+    <p id="meta" class="meta"></p>
+    <input id="note" maxlength="500" placeholder="Catatan (opsional)" aria-label="Catatan">
+    <div class="row">
+      <button id="toggle" class="primary"></button>
+      <button id="stop">Stop</button>
+    </div>
+    <button id="lateBtn" class="link" aria-expanded="false">Lupa stop? Pilih jamnya</button>
+    <form id="late" class="row" hidden><input id="lateAt" type="datetime-local" required aria-label="Jam stop"><button>Stop di jam ini</button></form>
+  </section>
+
+  <section>
+    <h2 id="pickTitle"></h2>
+    <div id="chips" class="chips"></div>
+    <form id="otherForm" class="row" hidden><input id="other" required maxlength="200" placeholder="Ngerjain apa?" aria-label="Ngerjain apa"><button class="primary">Mulai</button></form>
+  </section>
+
+  <section>
+    <div class="split"><h2>Hari ini</h2><b id="total"></b></div>
+    <ul id="list"></ul>
+    <div id="rejected" class="error" hidden><span id="rejectedText"></span> <button id="drop" class="link">Buang</button></div>
+    <button id="manualBtn" class="link" aria-expanded="false">Tambah manual</button>
+    <form id="manual" hidden>
+      <label>Task<select id="mTask" required></select></label>
+      <label id="mOtherWrap" hidden>Ngerjain apa<input id="mOther" maxlength="200"></label>
+      <label>Tanggal<input id="mDate" type="date" required></label>
+      <div class="row"><label>Mulai<input id="mStart" type="time" required></label><label>Selesai<input id="mEnd" type="time" required></label></div>
+      <label>Catatan (opsional)<input id="mNote" maxlength="500"></label>
+      <button class="primary" id="mSave">Simpan</button>
+    </form>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="popup.js"></script>
+</body></html>

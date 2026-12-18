@@ -96,6 +96,25 @@ const actions = {
     if (e.end > Date.now()) throw new Error('Jam selesai belum lewat');
     enqueue(s, { ...e, id: newId(Date.now()), source: 'Manual' });
   },
+  /** Semua baris dicek dulu; kalau satu salah, nggak ada yang masuk. ID dibuat dari isinya, jadi impor ulang nggak dobel. */
+  import(s, { rows }) {
+    const list = rows.map((r, i) => {
+      const bad = (m) => { throw new Error(`Baris ${i + 2}: ${m}`); };
+      if (!(r.start > 0) || !(r.end > r.start)) bad('jam mulai atau selesai salah');
+      if (r.end > Date.now()) bad('jam selesai belum lewat');
+      const e = { taskType: r.taskType, other: (r.other || '').slice(0, 200), note: (r.note || '').slice(0, 500), start: r.start, end: r.end, source: 'Manual' };
+      if (!s.tasks.includes(e.taskType)) {
+        if (!s.tasks.includes('Other')) bad(`kategori "${e.taskType}" nggak ada`);
+        e.other = [e.taskType, e.other].filter(Boolean).join(': ').slice(0, 200); e.taskType = 'Other';
+      }
+      let h = 0;
+      for (const c of JSON.stringify([e.start, e.end, e.taskType, e.other, e.note])) h = (h * 31 + c.charCodeAt(0)) % 900000;
+      return { ...e, id: newId(e.start).replace(/\d+$/, String(h + 100000)) };
+    });
+    const ada = new Set(s.log.map((e) => e.id)), baru = list.filter((e) => !ada.has(e.id) && ada.add(e.id));
+    baru.forEach((e) => enqueue(s, e));
+    return { masuk: baru.length, dobel: list.length - baru.length };
+  },
   /** mode: keep = hitung semua, cut = buang jeda lalu lanjut, stop = berhenti sejak jeda */
   gap(s, { mode }) {
     const g = s.gaps[0];
@@ -112,10 +131,11 @@ const actions = {
 };
 
 async function act(name, arg) {
-  await mutate((s) => { actions[name](s, arg || {}); s.rev++; });
+  const out = await mutate((s) => { s.rev++; return actions[name](s, arg || {}); });
   if (name === 'settings') setIdleInterval();
   if (name === 'gap') chrome.notifications.clear('gap');
   if (name === 'note') scheduleFlush(); else flush();
+  return out;
 }
 
 // ---------- sinkron ke sheet ----------
@@ -270,8 +290,8 @@ chrome.runtime.onMessage.addListener((m, _sender, reply) => {
     if (m.type === 'connect') { await connect(m.cfg); flush(); }
     else if (m.type === 'opened') { await checkActivity(); flush(); }
     else if (m.type === 'sync') await flush();
-    else if (Object.hasOwn(actions, m.type)) await act(m.type, m.arg);
+    else if (Object.hasOwn(actions, m.type)) return act(m.type, m.arg);
     else throw new Error('Perintah nggak dikenal');
-  })().then(() => reply({ ok: true }), (e) => reply({ ok: false, error: e.message }));
+  })().then((result) => reply({ ok: true, result }), (e) => reply({ ok: false, error: e.message }));
   return true;
 });

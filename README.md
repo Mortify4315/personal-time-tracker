@@ -4,7 +4,7 @@ Extension timer untuk jam kerja reguler dan lembur, termasuk kalau jam kantornya
 
 ![Desain: timer reguler, lembur, dijeda, dan rekap bulanan](mockup.png)
 
-Gambar di atas adalah desain tujuannya. Extension di repo ini sudah punya timer, jeda, catatan dan total harian. Hitungan lembur, pita jam dan rekap bulanan dibuat oleh agent sesuai aturan kerja masing-masing.
+Gambar di atas adalah desain tujuannya. Extension di repo ini sudah punya timer, jeda, catatan, total harian, dan impor catatan lama dari CSV. Hitungan lembur, pita jam dan rekap bulanan dibuat oleh agent sesuai aturan kerja masing-masing.
 
 <details><summary>Tampilan extension saat ini</summary>
 <img src="preview.png" alt="Timer yang sedang jalan" width="348">

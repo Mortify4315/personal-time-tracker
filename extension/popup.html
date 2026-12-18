@@ -13,6 +13,9 @@
 <section id="setup" hidden>
   <label id="idleWrap">Tanya kalau nggak aktif selama<select id="idleMin"><option value="10">10 menit</option><option value="15">15 menit</option><option value="30">30 menit</option><option value="60">60 menit</option></select></label>
   <button id="csv">Unduh semua catatan (CSV)</button>
+  <button id="imp">Impor catatan (CSV)</button>
+  <input id="impFile" type="file" accept=".csv,text/csv" hidden>
+  <p id="impDone" role="status" hidden></p>
 </section>
 
 <main id="main" hidden>

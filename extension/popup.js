@@ -142,6 +142,41 @@ $('csv').onclick = () => {
   a.click();
 };
 
+// Dibuka di tab, karena popup bisa tertutup sendiri waktu jendela pilih file muncul.
+const inTab = location.hash === '#impor';
+$('imp').onclick = () => (inTab ? $('impFile').click() : chrome.tabs.create({ url: 'popup.html#impor' }));
+function parseCsv(text) {
+  const rows = [[]]; let cell = '', q = false;
+  const s = text.replace(/^\ufeff/, '');
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c !== '"') cell += c; else if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+    else if (c === '"') q = true;
+    else if (c === ',') { rows.at(-1).push(cell); cell = ''; }
+    else if (c === '\n') { rows.at(-1).push(cell); cell = ''; rows.push([]); }
+    else if (c !== '\r') cell += c;
+  }
+  rows.at(-1).push(cell);
+  return rows.filter((r) => r.some((c) => c.trim())).map((r) => r.map((c) => c.trim().replace(/^'(?=[=+\-@])/, '')));
+}
+$('impFile').onchange = async () => {
+  const file = $('impFile').files[0];
+  if (!file) return;
+  fail(''); $('impDone').hidden = true;
+  const [head, ...body] = parseCsv(await file.text());
+  $('impFile').value = '';
+  const col = (n) => head?.indexOf(n) ?? -1;
+  const miss = ['Mulai', 'Selesai', 'Task'].filter((n) => col(n) < 0);
+  if (miss.length) return fail(`Kolom ${miss.join(', ')} nggak ada di file ini`);
+  const time = (v) => (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(v) ? new Date(v.replace(' ', 'T')).getTime() : 0);
+  const rows = body.map((r) => ({ start: time(r[col('Mulai')]), end: time(r[col('Selesai')]), taskType: r[col('Task')], other: r[col('Detail')], note: r[col('Catatan')] }));
+  const res = await chrome.runtime.sendMessage({ type: 'import', arg: { rows } });
+  if (!res?.ok) return fail(res?.error || 'Gagal');
+  $('impDone').textContent = `${res.result.masuk} catatan masuk${res.result.dobel ? `, ${res.result.dobel} sudah ada` : ''}`;
+  $('impDone').hidden = false;
+};
+if (inTab) showSetup = true;
+
 const refresh = async () => { S = await chrome.storage.local.get(null); render(); };
 chrome.storage.onChanged.addListener(refresh);
 refresh().then(async () => {

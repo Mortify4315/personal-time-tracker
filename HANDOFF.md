@@ -32,7 +32,7 @@ Open with something like: *"Gue mau tanya 7 hal singkat dulu biar tracker-nya pa
 
 Use your question tool with clickable options if you have one. Put the default first. If the user says "default semua", use the defaults for everything left, but still ask questions 1 and 2: only they know the answers. Skip anything they already answered. They don't need to name the company.
 
-1. **Versi yang udah lo bikin, apa yang kurang?** They already made an overtime timer and weren't happy with it. Ask for the files or a screenshot, what bothers them most, and what must stay. Take ideas from it, but build on this starter unless they prefer to keep theirs.
+1. **Versi yang udah lo bikin, apa yang kurang?** They already made an overtime timer and weren't happy with it. Ask for the files or a screenshot, what bothers them most, and what must stay. Also ask: udah ada jam yang kecatat di situ, dan mau dipindahin ke yang baru? (default: ya) Take ideas from it, but build on this starter unless they prefer to keep theirs.
 2. **Jam kerja sama lemburnya dihitung gimana?** Ask these one at a time:
    - Jam kerja resminya jam berapa sampai jam berapa, hari apa aja, dan itu jam Indonesia atau jam negara kantornya? Ask for the city, not "GMT+something".
    - Lembur itu yang mana: di luar jam resmi, lewat sekian jam sehari, lewat sekian jam seminggu, atau lo tandain sendiri?
@@ -140,6 +140,7 @@ Everyone has their own sheet, script, URL and code, all in their own Google acco
 ## Step 6: Test before installing
 - Run a syntax check on every `.js` file and check that `manifest.json` parses.
 - Test the overtime function with fixed dates, and check these by hand: a session fully inside official hours, one that runs past the end, one that starts early, one past midnight in Indonesia, a paused day with several entries, a weekend, a holiday, the last night of a month, and the same shift before and after the clocks change in the office's country. Include the worked example the user approved.
+- If there are old hours to bring over, test the converted file in the temporary profile first.
 - If you can drive a Chromium browser, load the extension in a temporary profile **with `url` empty** (so no test rows reach the sheet) and check: start, switch, pause, resume, stop, manual entry, close and reopen while running, light and dark, the CSV download, no console errors. Look at screenshots yourself.
 - If you can't, say so, and go through the same list with the user after Step 7.
 
@@ -159,6 +160,25 @@ Browsers block programs from installing extensions, so don't try flags, policies
 | "Kode akses nggak valid" | `key` and `KODE` differ, or `Code.gs` was changed without a new version |
 | "Task nggak ada di tab Task Types" | The category is missing from that tab |
 | A change doesn't show up | Click the reload arrow on the extension's card, then reopen the popup |
+
+### Bring over the old hours
+Skip this if they have none. The extension can import a CSV: **Setelan** > **Impor catatan (CSV)**.
+1. **Find the data.** Start with the old version's own export (Excel or CSV). If it has none, read its code to see where it keeps entries, and guide the user to get them out. It may exist in two places, such as a web version and an extension, so ask which ones they really used and watch for the same session in both.
+2. **Ask the user to stop any timer still running** in the old version, then export. Keep the original file untouched, and don't remove the old version.
+3. **Convert** to this layout, with times in the laptop's time zone:
+   ```
+   Mulai,Selesai,Task,Detail,Catatan
+   2026-12-01 20:00,2026-12-02 05:30,Anotasi,,Batch 3
+   ```
+   - The end date is the next day when a session passes midnight.
+   - Check which time zone the old times are in, and whether pauses were taken off. Split a session at its pause if you know when it was.
+   - Old project names go in `Catatan`. A category that isn't in the list is imported as `Other` with its old name.
+   - If the old version only stored a duration or an overtime total without clock times, don't make up times. Show those rows to the user and ask.
+   - Import sessions only. Regular and overtime are calculated again with the new rule.
+4. **Show a check before importing:** number of sessions, first and last date, total hours per month, old next to new, and any rows you skipped and why. Wait for a yes.
+5. The user imports the file. If one row is wrong, nothing is imported and the message names the row. Importing the same file twice adds nothing new.
+6. Compare the totals per month again in the recap. In Sheet mode also check the `Log` tab. If overtime differs from the old version, explain which rule causes it, especially for a month already sent to HR.
+7. From then on, use only the new one. The old one can be removed by the user after a full month that matches.
 
 ## Step 8: Wrap up
 Tell the user, briefly:

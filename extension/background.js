@@ -228,7 +228,7 @@ async function setIdleInterval() { chrome.idle.setDetectionInterval((await load(
 
 // ---------- ikon ----------
 async function paintBadge(s) {
-  let text = '', color = '#395639', title = chrome.runtime.getManifest().name;
+  let text = '', color = '#6b59d3', title = chrome.runtime.getManifest().name;
   if (s.running) {
     const m = Math.floor((s.running.doneMs + Date.now() - s.running.start) / MIN);
     text = m < 60 ? `${m}m` : m < 600 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` : `${Math.floor(m / 60)}j`;

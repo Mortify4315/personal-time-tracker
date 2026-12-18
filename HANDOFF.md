@@ -7,7 +7,8 @@ Talk in casual Indonesian ("gue/lo"), short messages, no technical terms. Ask on
 ## What's in this repo
 | Path | What |
 |---|---|
-| `preview.png` | What the starter looks like. Show it, or open it for the user, at interview question 3. |
+| `preview.png` | What the starter looks like. It has no overtime yet. |
+| `mockup.html` | The target design: regular, overtime, paused, and monthly recap, in light and dark. The numbers and the 20:00 to 04:00 schedule are examples. |
 | `extension/` | The extension. Works as is, without any account or server. |
 | `extension/config.js` | Name, task list, and the Google Sheet connection (empty = local mode). |
 | `apps-script/Code.gs` | Only for Google Sheet mode: the small script that writes to the user's own sheet. |
@@ -37,8 +38,8 @@ Use your question tool with clickable options if you have one. Put the default f
    - Lembur itu yang mana: di luar jam resmi, lewat sekian jam sehari, lewat sekian jam seminggu, atau lo tandain sendiri?
    - Weekend dan hari libur dihitung lembur semua? Libur negara mana? Istirahat dipotong nggak?
    - If they are not sure about a rule, suggest they check their contract or ask their manager. Don't invent one, and don't use labour law as the default.
-3. **Tampilannya mau gimana?** Show `preview.png` first.
-   - Default: mirip tracker tim (hijau, simpel, ikut mode terang/gelap laptop).
+3. **Tampilannya mau gimana?** Open `mockup.html` in their browser first.
+   - Default: seperti `mockup.html` (ungu, kuning khusus lembur, sudut tajam, ikut mode terang/gelap laptop).
    - Layout sama, warna dari versi yang udah dia bikin, atau warna lain.
    - Desain sendiri dari nol. Ask at most two follow-ups: suasana yang disuka, and contoh app atau screenshot.
 4. **Tiap sesi mau nyatet apa?**
@@ -57,7 +58,7 @@ Use your question tool with clickable options if you have one. Put the default f
 
 ## Step 3: Summary and approval
 1. Summarise the choices in at most 8 short lines, including anything you will *not* build. Add a small worked example of their overtime rule with real clock times, such as *"Selasa 19:00 sampai 05:00 = 8 jam reguler + 2 jam lembur"*, and ask if the numbers are right. This is the most important check in the whole process.
-2. Always make a static HTML mockup with the timer running, paused, in overtime, and empty, plus the monthly recap, in light and dark. Open it in their browser and revise until they like it.
+2. Adapt a copy of `mockup.html` to their answers, with the timer running, paused, in overtime, and empty, plus the monthly recap, in light and dark. Open it in their browser and revise until they like it.
 3. Ask: *"Udah pas? Gue lanjut bikin?"* Wait for a yes.
 
 ## Step 4: Build
@@ -71,7 +72,7 @@ If it already exists, stop and ask. Otherwise copy `extension/`, `apps-script/` 
 |---|---|
 | Name | `name` in `config.js`; `name` and `default_title` in `manifest.json` |
 | Categories | `tasks` in `config.js`. Keep the exact word `Other` for the free-text one; the code looks for it |
-| Colors | The variables in the first two lines of `popup.css` (light, then dark), and the badge colors in `paintBadge` in `background.js`. Keep text contrast at 4.5:1 or better in both modes |
+| Colors | The variables in the first two lines of `popup.css` (light, then dark), and the badge colors in `paintBadge` in `background.js`. Keep text contrast at 4.5:1 or better in both modes. Solid yellow means overtime and nothing else (the pale idle warning is the only other yellow), always with a label, with dark text on it |
 | Icon | `icons/` at 16, 32, 48 and 128 px. Make it look different from the team icon, since both sit in the same toolbar |
 | Side panel | `manifest.json`: add the `sidePanel` permission and `"side_panel": {"default_path": "popup.html"}`, remove `default_popup`. `background.js`: call `chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })`, and replace `openPopup()`, which has nothing to open any more. `popup.css`: replace the fixed body width with a fluid one |
 | One button instead of categories | A single item in `tasks`, shown as one large "Mulai kerja" button |

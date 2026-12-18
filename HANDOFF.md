@@ -51,7 +51,8 @@ Use your question tool with clickable options if you have one. Put the default f
 6. **Catatannya disimpan di mana, dan rekapnya buat siapa?**
    - Default: Google Sheet pribadi. Aman kalau ganti laptop dan gampang diolah. Perlu setup beberapa klik.
    - Di browser aja. Langsung jadi, bisa diunduh sebagai CSV, tapi hilang kalau extension-nya dihapus. Nanti bisa pindah ke Sheet.
-   - If the recap goes to the company, ask which columns and which period it needs, or for an example. If they use a work laptop, ask whether they may install extensions and keep work hours in a personal sheet; if unsure, choose the browser.
+   - The monthly overtime recap goes to HR, one report per person. Ask which columns and which period HR needs, or for an example, and whether HR wants a link, Excel or PDF.
+   - Coworkers may use the same extension. Ask who, and whether their hours and overtime rules are the same. Each person keeps their own sheet in their own Drive; see "Sharing with coworkers". If they use a work laptop, ask whether they may install extensions and keep work hours in a personal sheet; if unsure, choose the browser.
 7. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Always build: jam reguler dan lembur hari ini, rekap per bulan. Offer, choose any (default: nggak ada): pengingat pas masuk jam lembur, jam kantor dan jam Indonesia berdampingan, jumlah item yang selesai per sesi, perkiraan uang lembur.
 
 ## Step 3: Summary and approval
@@ -104,6 +105,17 @@ Things that must stay true:
 5. Put the URL in `url` in `config.js`.
 
 If `Code.gs` changes later: **Deploy** > **Manage deployments** > edit > **New version**, so the URL stays the same. After setup, categories are edited in the sheet's **Task Types** tab. Don't reorder the columns in the **Log** tab.
+
+### Report for HR
+Make a recap tab per month in the user's sheet: name, month, the daily rows and the totals. Share only that: download it as PDF or Excel, or share the sheet with HR's email as **Viewer**. Never use "Anyone with the link". Keep the script as its own project, as in the steps above, not attached to the sheet: anyone who can view a sheet can copy it, and an attached script would be copied along with the access code.
+
+### Sharing with coworkers
+Everyone has their own sheet, script, URL and code, all in their own Google account. Nobody can see anyone else's hours, and nothing is written to another person's Drive. Only do this after the user's own version works.
+1. Add a first-run screen to the extension for the person's name, URL and code, stored in `chrome.storage.local`, so nobody has to edit `config.js`.
+2. Let `siapkan` generate the code itself, store it in Script Properties and print it in the log, so everyone can paste the same `Code.gs` unchanged. Update `doPost` to check that code.
+3. Make the zip from a clean copy with `url` and `key` empty. Search it for the user's URL, code and name before it is shared.
+4. Include a one-page guide in Indonesian: the Google steps from Step 5, then the install steps from Step 7.
+5. Test it with a second Google account if the user has one.
 
 ## Step 6: Test before installing
 - Run a syntax check on every `.js` file and check that `manifest.json` parses.

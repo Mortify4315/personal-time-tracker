@@ -8,7 +8,7 @@ Talk in casual Indonesian ("gue/lo"), short messages, no technical terms. Ask on
 | Path | What |
 |---|---|
 | `preview.png` | What the starter looks like. It has no overtime yet. |
-| `mockup.html` | The target design: regular, overtime, paused, and monthly recap, in light and dark. The numbers, the 20:00 to 04:00 schedule and New York are examples. |
+| `mockup.html` | The target design: regular, overtime, paused, and monthly recap, in light and dark. The numbers and the 20:00 to 04:00 schedule are examples. |
 | `extension/` | The extension. Works as is, without any account or server. |
 | `extension/config.js` | Name, task list, and the Google Sheet connection (empty = local mode). |
 | `apps-script/Code.gs` | Only for Google Sheet mode: the small script that writes to the user's own sheet. |
@@ -26,7 +26,7 @@ Talk in casual Indonesian ("gue/lo"), short messages, no technical terms. Ask on
 - Read all the files in `extension/` and `apps-script/` before the interview, so you know what is easy to change.
 
 ## Step 2: Mini-interview
-The user has one full-time annotation job for a company abroad, and often works late because its hours differ from Indonesian hours. **The main point of this tracker is regular hours versus overtime.** Everything else is secondary.
+The user has one full-time annotation job for a company abroad, and works through the night in Indonesia to match its hours. So one shift usually covers two dates. They are fine with seeing only Indonesian time (WIB); **what matters is that the day is always clear.** **The main point of this tracker is regular hours versus overtime.** Everything else is secondary.
 
 Open with something like: *"Gue mau tanya 7 hal singkat dulu biar tracker-nya pas buat lo. Kalau mau cepet, bilang 'default semua' kapan aja."*
 
@@ -34,12 +34,13 @@ Use your question tool with clickable options if you have one. Put the default f
 
 1. **Versi yang udah lo bikin, apa yang kurang?** They already made an overtime timer and weren't happy with it. Ask for the files or a screenshot, what bothers them most, and what must stay. Also ask: udah ada jam yang kecatat di situ, dan mau dipindahin ke yang baru? (default: ya) Take ideas from it, but build on this starter unless they prefer to keep theirs.
 2. **Jam kerja sama lemburnya dihitung gimana?** Ask these one at a time:
-   - Jam kerja resminya jam berapa sampai jam berapa, hari apa aja, dan itu jam Indonesia atau jam negara kantornya? Ask for the city, not "GMT+something".
+   - Jam kerja resminya jam berapa sampai jam berapa, hari apa aja, dalam WIB? Then ask whether those WIB hours move when the office country changes its clocks. If so, ask which city the office is in.
+   - Shift yang lewat tengah malam masuk hari apa? Use an example with their own hours: *"Mulai Kamis 20:00, selesai Jumat 05:00. Di laporan itu Kamis atau Jumat?"* Default: hari mulainya. If a shift can start after midnight, ask about that case too, because HR may use the office's date, which is a day earlier.
    - Lembur itu yang mana: di luar jam resmi, lewat sekian jam sehari, lewat sekian jam seminggu, atau lo tandain sendiri?
    - Weekend dan hari libur dihitung lembur semua? Libur negara mana? Istirahat dipotong nggak?
    - If they are not sure about a rule, suggest they check their contract or ask their manager. Don't invent one, and don't use labour law as the default.
 3. **Tampilannya mau gimana?** Open `mockup.html` in their browser first.
-   - Default: seperti `mockup.html` (bidang timer ungu pas jam reguler, kuning pas lembur, abu pas dijeda; ada pita jam kantor dan jam Indonesia).
+   - Default: seperti `mockup.html` (bidang timer ungu pas jam reguler, kuning pas lembur, abu pas dijeda; ada pita shift yang nunjukin ganti hari).
    - Layout sama, warna dari versi yang udah dia bikin, atau warna lain.
    - Desain sendiri dari nol. Ask at most two follow-ups: suasana yang disuka, and contoh app atau screenshot.
 4. **Tiap sesi mau nyatet apa?**
@@ -56,10 +57,10 @@ Use your question tool with clickable options if you have one. Put the default f
    - If they choose the spreadsheet: bikin sheet baru, or is there an existing sheet or HR template whose layout the recap should follow? Read an existing file only; never change it.
    - The monthly overtime recap goes to HR, one report per person. Ask which columns and which period HR needs, or for an example, and whether HR wants a link, Excel or PDF.
    - Coworkers may use the same extension. Ask who, and whether their hours and overtime rules are the same. Each person keeps their own sheet in their own Drive; see "Sharing with coworkers". If they use a work laptop, ask whether they may install extensions and keep work hours in a personal sheet; if unsure, choose the browser.
-7. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Always build: jam reguler dan lembur hari ini, pita jam kantor vs jam Indonesia, rekap per bulan. Offer, choose any (default: nggak ada): pengingat pas masuk jam lembur, jumlah item yang selesai per sesi, perkiraan uang lembur.
+7. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Always build: jam reguler dan lembur hari ini, pita shift dengan nama harinya, rekap per bulan. Offer, choose any (default: nggak ada): pengingat pas masuk jam lembur, jumlah item yang selesai per sesi, perkiraan uang lembur.
 
 ## Step 3: Summary and approval
-1. Summarise the choices in at most 8 short lines, including anything you will *not* build. Add a small worked example of their overtime rule with real clock times, such as *"Selasa 19:00 sampai 05:00 = 8 jam reguler + 2 jam lembur"*, and ask if the numbers are right. This is the most important check in the whole process.
+1. Summarise the choices in at most 8 short lines, including anything you will *not* build. Add a small worked example of their overtime rule with real clock times, such as *"Kamis 20:00 sampai Jumat 06:00 = 8 jam reguler + 2 jam lembur, masuk hari Kamis"*, and ask if the numbers are right. This is the most important check in the whole process.
 2. Adapt a copy of `mockup.html` to their answers, with the timer running, paused, in overtime, and empty, plus the monthly recap, in light and dark. Open it in their browser and revise until they like it.
 3. Ask: *"Udah pas? Gue lanjut bikin?"* Wait for a yes.
 
@@ -82,16 +83,17 @@ If it already exists, stop and ask. Otherwise copy `extension/`, `apps-script/` 
 ### Design
 Follow `mockup.html`. What makes it work:
 - The color of the timer area is the status, so it can be read at a glance. The status word is always there too.
-- The shift strip shows official hours, worked hours and overtime in both time zones. Its scale must follow the real schedule and cover the earliest start and latest end. Draw a pause as a gap.
+- The shift strip shows official hours, worked hours and overtime in WIB, with a line at midnight and the day name on each side. Its scale must follow the real schedule and cover the earliest start and latest end. Draw a pause as a gap.
 - The recap uses the same strip for each day, on one shared scale.
+- Never show a bare time where the day could be in doubt: "sejak Jumat 04:00", and "Kam 3–Jum 4" in the recap. Show office time only if the user asks for it.
 - Everything else stays quiet: no extra cards, no all-caps labels, and each number appears once.
 
 ### Regular hours and overtime
 The starter only counts total time, so this part is yours to build. Keep it simple:
 - **Store raw sessions, calculate the rest.** Entries keep only start and end. Work out regular and overtime when showing them, so a changed rule or corrected entry never leaves old numbers behind. Only if the user marks overtime by hand does the mark get stored.
 - Put the rule in `config.js` (time zone, days, start, end or hour limit, holidays, breaks) and the calculation in one pure function in its own file, used by both the popup and the recap.
-- **Time zones:** use a name such as `America/New_York` with `Intl.DateTimeFormat`, never a fixed offset. Many countries change their clocks twice a year and Indonesia doesn't, so the official hours shift by an hour in Indonesian time.
-- **Which day:** a shift can pass midnight in Indonesia. Split a session wherever it crosses the start or end of official hours, and count it on the work day in the zone of the schedule, not on the laptop's date. "Hari ini" must follow the same rule.
+- **Time zones:** show WIB (`Asia/Jakarta`). If the official hours follow the office's clock, calculate them with a name such as `America/New_York` and `Intl.DateTimeFormat`, never a fixed offset. Many countries change their clocks twice a year and Indonesia doesn't, so the official hours shift by an hour in Indonesian time.
+- **Which day:** a shift can pass midnight in Indonesia. Split a session wherever it crosses the start or end of official hours, and count the whole shift, overtime included, on the day the user chose in question 2. "Hari ini" means the current shift, so it must not reset to zero at midnight. The starter still resets at midnight: change that in `tick()` in `popup.js`. A shift that crosses into a new month goes to the month of its work day.
 - Pausing creates a new entry, so add up all entries of a work day before applying a daily or weekly limit.
 - **Recap:** per month, with per day: start, end, regular, overtime, note, and totals. In local mode calculate it from `log`. In Sheet mode `log` only holds yesterday and today, so get the month from the sheet: add a read action to `Code.gs`, or a recap tab. The popup and the sheet must give the same numbers.
 

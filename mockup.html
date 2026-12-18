@@ -16,31 +16,31 @@ body{background:#bdbbc3;padding:32px;font:14px/1.35 Hanken,system-ui,sans-serif;
 .note{margin-top:12px;padding:8px 10px;background:#ffffff52;border-radius:3px}
 .acts{display:flex;gap:3px;margin-top:8px}.acts span{flex:1;padding:10px;text-align:center;font-weight:600;border:1.5px solid #0d0d0d;border-radius:3px}.acts .p{background:#0d0d0d;color:#fff}
 .body{padding:16px;display:flex;flex-direction:column;gap:16px;flex:1}
-.zone{display:grid;grid-template-columns:64px 1fr;font-size:12.5px;row-gap:4px;align-items:center}
-.ax{position:relative;height:17px}.ax span{position:absolute;transform:translateX(-50%)}.far{color:var(--mute)}
+.zone{display:grid;font-size:12.5px;row-gap:5px}
+.ax{position:relative;height:17px}.ax span{position:absolute;transform:translateX(-50%)}.day{font-size:14px;font-weight:600}.mid{width:0;border-left:1.5px dashed var(--ink);bottom:-22px!important;opacity:.55}
 .strip{position:relative;height:34px;background:var(--track)}.strip i{position:absolute;top:0;bottom:0}.s{background:var(--shift)}.r{background:#8170e7}.o{background:#f0cf6f}.light .o{box-shadow:inset 0 0 0 1px #b8942a}
 .now{width:2px;background:var(--ink);top:-4px!important;bottom:-4px!important}
 .sum{display:flex;justify-content:space-between;font-size:16px}.sum b{font-weight:650;margin-left:4px}
 .list{list-style:none;padding:0}.list li{display:grid;grid-template-columns:96px 1fr auto;padding:6px 0}.list li span:first-child{color:var(--mute)}
 .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between}.foot u{text-underline-offset:3px;font-weight:600}
 .rh{padding:12px 16px 0}.big{margin:20px 16px 0;display:flex;align-items:baseline;gap:10px}.big b{font-size:52px;line-height:1;font-weight:500;letter-spacing:-.045em}.big+p{margin:4px 16px 0;color:var(--mute)}
-.days{padding:20px 16px;display:grid;grid-template-columns:44px 1fr 84px 50px;column-gap:8px;row-gap:9px;align-items:center;font-size:13px}.days .strip{height:16px}.days>:nth-child(4n){text-align:right}.days .h{color:var(--mute);font-size:12px}.days b{font-weight:650}
+.days{padding:20px 16px;display:grid;grid-template-columns:84px 1fr 80px 42px;column-gap:8px;row-gap:9px;align-items:center;font-size:13px}.days .strip{height:16px}.days>:nth-child(4n){text-align:right}.days .h{color:var(--mute);font-size:12px}.days b{font-weight:650}
 .rec .acts{margin:auto 16px 16px}.dark .rec .acts span,.dark.rec .acts span{border-color:#f2f2f2}.dark.rec .acts .p{background:#f2f2f2;color:#0d0d0d}
 </style></head><body><script>
-// Contoh: jam resmi 20:00 sampai 04:00 di Jakarta = 08:00 sampai 16:00 di New York (Desember).
+// Contoh: jam resmi 20:00 sampai 04:00 WIB. Shift dihitung ke hari mulainya.
 // Posisi pita dalam menit sejak 19:00. Jam resmi ada di menit 60 sampai 540.
 const A=60,B=540,W=720,x=m=>m/W*100+'%',min=s=>{const[h,m]=s.split(':').map(Number);return((h+5)%24)*60+m};
 const d=m=>`${Math.floor(m/60)} j ${String(m%60).padStart(2,'0')}`;
 const reg=(a,b)=>Math.max(0,Math.min(b,B)-Math.max(a,A)),tot=ss=>{let r=0,o=0;for(const[a,b]of ss){const q=reg(min(a),min(b));r+=q;o+=min(b)-min(a)-q}return[r,o]};
 const blk=(c,a,b)=>b>a?`<i class="${c}" style="left:${x(a)};width:${x(b-a)}"></i>`:'';
-const strip=(ss,now)=>`<div class="strip">${blk('s',A,B)}${ss.map(([p,q])=>{const a=min(p),b=min(q);return blk('o',a,Math.min(b,A))+blk('r',Math.max(a,A),Math.min(b,B))+blk('o',Math.max(a,B),b)}).join('')}${now?`<i class="now" style="left:${x(min(now))}"></i>`:''}</div>`;
+const strip=(ss,now,mid)=>`<div class="strip">${blk('s',A,B)}${ss.map(([p,q])=>{const a=min(p),b=min(q);return blk('o',a,Math.min(b,A))+blk('r',Math.max(a,A),Math.min(b,B))+blk('o',Math.max(a,B),b)}).join('')}${mid?`<i class="mid" style="left:${x(300)}"></i>`:''}${now?`<i class="now" style="left:${x(min(now))}"></i>`:''}</div>`;
 const ax=(t,c='')=>`<div class="ax ${c}">${t.map((l,i)=>`<span style="left:${x([60,300,540][i])}">${l}</span>`).join('')}</div>`;
-const days=[['Sel 1','20:00','05:30'],['Rab 2','20:00','04:00'],['Kam 3','20:00','06:15'],['Jum 4','20:00','04:45'],['Sen 7','20:00','05:00'],['Sel 8','20:00','04:00'],['Rab 9','21:00','06:30']];
+const days=[['Sel 1–Rab 2','20:00','05:30'],['Rab 2–Kam 3','20:00','04:00'],['Kam 3–Jum 4','20:00','06:15'],['Jum 4–Sab 5','20:00','04:45'],['Sen 7–Sel 8','20:00','05:00'],['Sel 8–Rab 9','20:00','04:00'],['Rab 9–Kam 10','21:00','06:30']];
 const M=days.map(q=>tot([[q[1],q[2]]])).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]]);
-const timer=(cls,st,since,clock,note,btn,now,ss)=>{const[r,o]=tot(ss);return`<div class="pop TH ${cls}"><div class="field"><div class="top"><span>Time Tracker</span><span>Setelan</span></div><div class="state">${st} <span>${since}</span></div><div class="clock">${clock}</div><div class="note">${note}</div><div class="acts"><span class="p">${btn[0]}</span><span>${btn[1]}</span></div></div><div class="body"><div class="zone"><span>Jakarta</span>${ax(['20:00','00:00','04:00'])}<span></span>${strip(ss,now)}<span class="far">New York</span>${ax(['08:00','12:00','16:00'],'far')}</div><div class="sum"><span>Reguler<b>${d(r)}</b></span><span>Lembur<b>${d(o)}</b></span></div><ul class="list">${[...ss].reverse().map((s,i)=>`<li><span>${s[0]}–${!i&&cls!='off'?'…':s[1]}</span><span>${s[2]}</span><span>${d(min(s[1])-min(s[0]))}</span></li>`).join('')}</ul><div class="foot"><u>Rekap Desember</u><span>${d(M[1]+o)} lembur</span></div></div></div>`};
-const recap=`<div class="pop TH rec"><div class="top rh"><span>Desember 2026</span><span>Tutup</span></div><div class="big"><b>${d(M[1])}</b><span>lembur</span></div><p>${d(M[0])} reguler, ${days.length} hari kerja</p><div class="days"><span></span><span></span><span class="h">Jakarta</span><span class="h">Lembur</span>${days.map(q=>{const t=tot([[q[1],q[2]]]);return`<span>${q[0]}</span>${strip([[q[1],q[2]]])}<span>${q[1]}–${q[2]}</span>${t[1]?`<b>${d(t[1])}</b>`:'<span>–</span>'}`}).join('')}</div><div class="acts"><span class="p">Unduh Excel</span><span>Unduh PDF</span></div></div>`;
-const go=['Jeda','Stop'],all=timer('','Reguler','mulai 20:00','2:47:12','Batch 3',go,'22:47',[['20:00','22:47','Batch 3']])
-+timer('ot','Lembur','sejak 04:00','1:36:12','Batch 4',go,'05:36',[['20:00','00:30','Batch 3'],['00:30','05:36','Batch 4']])
-+timer('off','Dijeda','sejak 00:30','4:30:00','Batch 3',['Lanjut','Selesai'],'00:52',[['20:00','00:30','Batch 3']])+recap;
+const timer=(cls,st,since,clock,note,btn,now,ss)=>{const[r,o]=tot(ss);return`<div class="pop TH ${cls}"><div class="field"><div class="top"><span>Time Tracker</span><span>Setelan</span></div><div class="state">${st} <span>${since}</span></div><div class="clock">${clock}</div><div class="note">${note}</div><div class="acts"><span class="p">${btn[0]}</span><span>${btn[1]}</span></div></div><div class="body"><div class="zone">${ax(['20:00','00:00','04:00'])}${strip(ss,now,1)}<div class="ax day"><span style="left:${x(180)}">Kamis 10</span><span style="left:${x(420)}">Jumat 11</span></div></div><div class="sum"><span>Reguler<b>${d(r)}</b></span><span>Lembur<b>${d(o)}</b></span></div><ul class="list">${[...ss].reverse().map((s,i)=>`<li><span>${s[0]}–${!i&&cls!='off'?'…':s[1]}</span><span>${s[2]}</span><span>${d(min(s[1])-min(s[0]))}</span></li>`).join('')}</ul><div class="foot"><u>Rekap Desember</u><span>${d(M[1]+o)} lembur</span></div></div></div>`};
+const recap=`<div class="pop TH rec"><div class="top rh"><span>Desember 2026</span><span>Tutup</span></div><div class="big"><b>${d(M[1])}</b><span>lembur</span></div><p>${d(M[0])} reguler, ${days.length} hari kerja</p><div class="days"><span></span><span></span><span class="h">Jam (WIB)</span><span class="h">Lembur</span>${days.map(q=>{const t=tot([[q[1],q[2]]]);return`<span>${q[0]}</span>${strip([[q[1],q[2]]])}<span>${q[1]}–${q[2]}</span>${t[1]?`<b>${d(t[1])}</b>`:'<span>–</span>'}`}).join('')}</div><div class="acts"><span class="p">Unduh Excel</span><span>Unduh PDF</span></div></div>`;
+const go=['Jeda','Stop'],all=timer('','Reguler','mulai Kamis 20:00','2:47:12','Batch 3',go,'22:47',[['20:00','22:47','Batch 3']])
++timer('ot','Lembur','sejak Jumat 04:00','1:36:12','Batch 4',go,'05:36',[['20:00','00:30','Batch 3'],['00:30','05:36','Batch 4']])
++timer('off','Dijeda','sejak Jumat 00:30','4:30:00','Batch 3',['Lanjut','Selesai'],'00:52',[['20:00','00:30','Batch 3']])+recap;
 for(const t of['light','dark'])document.body.insertAdjacentHTML('beforeend',`<div class="set">${all.replaceAll('TH',t)}</div>`);
 </script></body></html>

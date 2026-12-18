@@ -16,7 +16,7 @@ Talk in casual Indonesian ("gue/lo"), short messages, no technical terms. Ask on
 - **Keep it separate from the team tracker.** Never read from, write to, or copy codes from the team's sheet, script or extension folder. Don't edit or remove the team extension; team hours still go there.
 - Use the user's **personal** Google account for the sheet and script, not a team account. If this other work has its own Google account, ask which one they prefer.
 - No code before the interview is done and the user has approved your summary (Step 3).
-- Never delete the user's files or data. This repo is public, their copy is not: never commit or push their copy, because in Sheet mode `config.js` holds the access code to their sheet. Don't put their answers, client names or codes in this repo, issues or pull requests.
+- Never delete the user's files or data. This repo is public, their copy is not: never commit or push their copy, because in Sheet mode `config.js` holds the access code to their sheet. Don't put their answers, company names or codes in this repo, issues or pull requests.
 - Don't rewrite the starter from scratch. The timer logic in `background.js` already handles the hard parts. Change only what the answers need.
 
 ## Step 1: Check where you are
@@ -29,13 +29,13 @@ Open with something like: *"Gue mau tanya 6 hal singkat dulu biar tracker-nya pa
 
 Use your question tool with clickable options if you have one. Put the default first. If the user says "default semua", use the defaults for everything left, but still ask question 3, because only they know their categories. Skip anything they already answered.
 
-1. **Kerjaan anotasinya kayak gimana?** The user does data annotation work (image, video or similar). Ask: satu proyek atau beberapa, dan jamnya perlu dilaporkan ke orang lain nggak? They don't need to name the client. (No default. The answer shapes the suggestions in questions 3 and 6.)
+1. **Jam kerjanya kayak gimana?** The user has one full-time job doing data annotation (image, video or similar). Ask: jamnya tetap atau fleksibel, targetnya berapa jam sehari, dan catatannya buat diri sendiri atau perlu dilaporkan? They don't need to name the company. Don't ask about projects or clients. (No default. The answer shapes question 6.)
 2. **Tampilannya mau gimana?** Show `preview.png` first.
    - Default: mirip tracker tim (hijau, simpel, ikut mode terang/gelap laptop).
    - Layout sama, warna dan gaya sendiri.
    - Desain sendiri dari nol.
    - If not the default, ask at most two follow-ups: warna atau suasana yang disuka, and apakah ada contoh app atau screenshot yang jadi acuan.
-3. **Kategorinya apa aja?** Keep it short, 3 to 5. Suggest Anotasi, Review / QC, Revisi, Baca guideline, or one per project if there are several. Don't suggest office categories such as client communication, meetings or admin. Ask whether they want "Other" for free text (default: ya).
+3. **Kategorinya apa aja?** Keep it short, 3 to 5. Suggest Anotasi, Review / QC, Revisi, Baca guideline. Don't suggest categories per project or client, or office categories such as client communication, meetings or admin. Ask whether they want "Other" for free text (default: ya).
 4. **Extension-nya mau dibuka kayak gimana?**
    - Default: popup kecil dari ikon di toolbar, sama kayak tracker tim.
    - Panel samping yang tetap kebuka sambil kerja.
@@ -43,7 +43,7 @@ Use your question tool with clickable options if you have one. Put the default f
 5. **Catatannya mau disimpan di mana?**
    - Default: Google Sheet pribadi. Aman kalau ganti laptop dan gampang diolah. Perlu setup beberapa klik.
    - Di browser aja. Langsung jadi, bisa diunduh sebagai CSV, tapi hilang kalau extension-nya dihapus. Nanti bisa pindah ke Sheet.
-6. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Offer, choose any (default: nggak ada): rekap mingguan per kategori, rekap jam buat laporan (suggest it if the hours are reported), jumlah item yang selesai per sesi plus rata-rata per jam, target jam per hari, mode Pomodoro, warna per kategori.
+6. **Ada yang mau ditambah?** Already included: jeda/lanjut, catatan, tambah manual, lupa stop, pengingat kalau nggak aktif, total hari ini. Offer, choose any (default: nggak ada): rekap mingguan per kategori, rekap jam buat laporan (suggest it if the hours are reported), jumlah item yang selesai per sesi plus rata-rata per jam, target jam per hari dengan sisa atau lemburnya (suggest it if they have fixed hours), mode Pomodoro, warna per kategori.
 
 ## Step 3: Summary and approval
 1. Summarise the choices in at most 8 short lines, including anything you will *not* build.
